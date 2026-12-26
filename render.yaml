@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: todo-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: '24.24.0'
